@@ -10,7 +10,7 @@
     "csv-parse": "5.5.5",
     "currency.js": "2.0.4",
     "date-fns": "3.3.1",
-    "date-holidays": "3.23.9",
+    "date-holidays": "3.26.12",
     "lodash": "4.17.21",
     "runtypes": "^6.7.0",
     "winston": "^3.12.0",

@@ -29,7 +29,7 @@ export enum TransactionType {
   DIVIDEND = "DIVIDEND",
 }
 
-type Currency = "USD";
+type Currency = "USD" | "EUR";
 
 type TransactionCommon = {
   Date: string;

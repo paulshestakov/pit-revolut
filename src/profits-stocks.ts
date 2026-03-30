@@ -35,7 +35,7 @@ export const makeProfitsStocks = (exchange: Exchange) => {
       const sells = tickerStocks.filter((t) => t.Type === TransactionType.SELL_MARKET);
 
       for (const sell of sells) {
-        const rate = await exchange.getRate("USD", new Date(sell.Date));
+        const rate = await exchange.getRate(sell.Currency, new Date(sell.Date));
         const sellProfit = currency(sell["Total Amount"]).multiply(rate);
 
         let sellCost = currency(0);
@@ -62,7 +62,7 @@ export const makeProfitsStocks = (exchange: Exchange) => {
 
           took += tookFromHead;
 
-          const rate = await exchange.getRate("USD", new Date(head.Date));
+          const rate = await exchange.getRate(head.Currency, new Date(head.Date));
           sellCost = sellCost.add(
             currency(head["Total Amount"])
               .multiply(tookFromHead / head.Quantity)
